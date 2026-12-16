@@ -1,0 +1,30 @@
+
+services:
+  - type: web
+    name: vivora-api
+    runtime: node
+    plan: free
+    region: frankfurt          # closest free region to the UK
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: vivora-data
+      mountPath: /var/data     # DB_PATH below points here so data survives restarts
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DB_PATH
+        value: /var/data/vivora.db
+      - key: PLAN_TTL_HOURS
+        value: "0"
+      - key: REPORT_HIDE_THRESHOLD
+        value: "3"
+      # Set this AFTER your frontend is live, to the exact frontend URL
+      # (e.g. https://vivora.netlify.app). Leave as * only while testing.
+      - key: CORS_ORIGIN
+        sync: false
+      # Optional: turn on live venue results. Leave blank to use the built-in list.
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
