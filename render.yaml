@@ -8,15 +8,14 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
-    disk:
-      name: vivora-data
-      mountPath: /var/data     # DB_PATH below points here so data survives restarts
-      sizeGB: 1
+    # NOTE: Render's free plan no longer supports persistent disks, so there's
+    # no mounted volume here. DB_PATH is left unset and falls back to a file
+    # inside the app's own directory (see src/db.js) — that storage is
+    # ephemeral and is wiped on every redeploy/restart. Fine for testing;
+    # upgrade to a paid instance + disk (or an external DB) for real persistence.
     envVars:
       - key: NODE_VERSION
         value: "20"
-      - key: DB_PATH
-        value: /var/data/vivora.db
       - key: PLAN_TTL_HOURS
         value: "0"
       - key: REPORT_HIDE_THRESHOLD
